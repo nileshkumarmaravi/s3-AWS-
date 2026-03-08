@@ -1,0 +1,457 @@
+Simple Storage Service
+
+Slide 1 — Amazon S3 (Simple Storage Service)
+
+Object Storage for the Cloud
+ Highly scalable, durable & secure storage for any type of data.
+Let’s Understand:
+ Think of S3 as a giant online locker where you can keep unlimited files safely.
+
+Slide 2 — What is Amazon S3?
+Object storage service by AWS
+
+
+Stores data as objects inside buckets
+
+
+Accessed via web, CLI, SDK
+
+
+Highly durable: 99.999999999% (11 nines)
+
+
+Highly available: multi-AZ design
+
+
+Let’s Understand:
+ Your Google Drive, but unlimited, faster, and globally available.
+
+Slide 3 — Why Use S3?
+Store & retrieve any amount of data
+
+
+Backup & restore
+
+
+Data lakes & big data analytics
+
+
+Static website hosting
+
+
+App data storage (logs, images, videos)
+
+
+Cheap & scalable
+
+
+Let’s Understand:
+ Use it like a universal file storage for any software project.
+
+Slide 4 — Key Concepts
+Bucket: Container to store objects
+
+
+Object: File + metadata
+
+
+Key: Unique name of object in bucket
+
+
+Region: Buckets are created per region
+
+
+Versioning: Keeps multiple versions
+
+
+Let’s Understand:
+ Bucket → Folder
+ Object → File
+ Key → File path/name
+
+Slide 5 — S3 Storage Classes
+Standard → Frequent access
+
+
+Intelligent-Tiering → Auto cost optimization
+
+
+Standard-IA / One Zone-IA → Infrequent access
+
+
+Glacier → Archival
+
+
+Glacier Deep Archive → Lowest cost archival
+
+
+Let’s Understand:
+ Choose a locker type depending on how often you open it.
+
+Slide 6 — S3 Bucket Policies
+Control who can access a bucket or object
+
+
+JSON-based permission rules
+
+
+Can allow public read (for website hosting)
+
+
+Deny or allow based on IP, user, action, resource
+
+
+Let’s Understand:
+ A bucket policy is like a security gate with rules of who enters.
+
+Slide 7 — S3 Access Control Lists (ACLs)
+Older permission model
+
+
+Grants object-level permissions
+
+
+Less recommended but still available
+
+
+Let’s Understand:
+ ACLs are like sharing settings on a file (owner, public, etc.).
+
+Slide 8 — S3 Versioning
+Stores multiple versions of objects
+
+
+Protects from accidental deletion
+
+
+Works with Lifecycle rules for cost savings
+
+
+Let’s Understand:
+ Like “Undo” for your bucket.
+
+Slide 9 — S3 Encryption
+Server-Side Encryption (SSE)
+SSE-S3 (AWS Managed Keys)
+
+
+SSE-KMS (Customer Managed Keys)
+
+
+SSE-C (Customer Provided Keys)
+
+
+Client-Side Encryption
+Data encrypted before upload
+
+
+Let’s Understand:
+ Lock your files before keeping them in the locker.
+
+Slide 10 — S3 Lifecycle Management
+Automate movement of objects
+
+
+Transition between storage classes
+
+
+Expire/delete old files
+
+
+Save cost
+
+
+Let’s Understand:
+ Like cleaning your cupboard every month and moving old items to storage.
+
+Slide 11 — S3 Replication
+CRR (Cross-Region Replication)
+
+
+SRR (Same-Region Replication)
+
+
+Automated copying of objects to another bucket
+
+
+Versioning MUST be enabled
+
+
+Let’s Understand:
+ It’s like keeping backup copies of your documents in another city.
+
+Slide 12 — S3 Static Website Hosting
+Host static files (HTML, CSS, JS)
+
+
+Enable public access
+
+
+Configure bucket policy
+
+
+Index & error document settings
+
+
+Let’s Understand:
+ Your bucket becomes a simple website folder that the world can see.
+
+Slide 13 — S3 Event Notifications
+Trigger events on:
+S3 → Lambda
+
+
+S3 → SNS
+
+
+S3 → SQS
+
+
+Events:
+Object created
+
+
+Object deleted
+
+
+Restore completed
+
+
+Let’s Understand:
+ S3 can notify other services when new files arrive.
+
+Slide 14 — S3 Performance
+Supports parallel uploads
+
+
+Multipart upload for large files
+
+
+Read-after-write consistency
+
+
+5500 GET/HEAD requests/sec per prefix
+
+
+Let’s Understand:
+ Think of multiple people accessing lockers without any delay.
+
+Slide 15 — S3 Security Best Practices
+Use IAM policies
+
+
+Enable versioning
+
+
+Enable encryption
+
+
+Enable MFA delete
+
+
+Block public access (unless needed)
+
+
+Use access logs
+
+
+Let’s Understand:
+ Always lock your locker and keep logs of who opened it.
+
+Slide 16 — Hands-On: Creating an S3 Bucket
+Open S3 console
+
+
+Create bucket
+
+
+Choose region
+
+
+Block/unblock public access
+
+
+Enable versioning (optional)
+
+
+Upload files
+
+
+Let’s Understand:
+ Like creating a new folder and uploading files.
+
+Slide 17 — Hands-On: Hosting a Static Website
+Create bucket
+
+
+Disable Block Public Access
+
+
+Upload index.html
+
+
+Apply public bucket policy
+
+
+Enable static hosting
+
+
+Access website endpoint URL
+
+
+Let’s Understand:
+ Your bucket becomes a mini public web server.
+
+Slide 18 — S3 Pricing Overview
+You pay for:
+Storage used
+
+
+Number of requests
+
+
+Data transfer
+
+
+Replication
+
+
+Lifecycle transitions
+
+
+Let’s Understand:
+ Like renting storage space + paying small amount every time you open or move items.
+
+Slide 19 — S3 Use Cases
+Static website hosting
+
+
+Backup and archive
+
+
+Media storage
+
+
+Log storage (CloudTrail, ELB logs)
+
+
+Big Data (Data Lake)
+
+
+Deployment artifacts (CI/CD pipelines)
+
+
+Let’s Understand:
+ S3 is the backbone of many AWS services and DevOps pipelines.
+
+Slide 20 — Summary
+S3 is highly durable object storage
+
+
+Buckets, objects, policies, versioning
+
+
+Encryption, lifecycle rules & replication
+
+
+Static website hosting
+
+
+Low-cost storage options
+
+
+Let’s Understand:
+ S3 is your universal cloud storage—fast, safe, scalable, everywhere.
+
+
+
+General Purpose Bucket
+A bucket is the top-level container in S3
+
+
+It holds objects (files) and metadata
+
+
+Bucket names are globally unique
+
+
+Example:
+
+ s3://my-general-bucket
+
+
+📁 “Directory” (Prefix / Folder)
+S3 does not have real directories
+
+
+What looks like a folder is just a key prefix
+
+
+Slashes (/) are part of the object name
+
+
+Example:
+
+ s3://my-general-bucket/logs/2026/01/app.log
+ Here:
+
+
+Bucket: my-general-bucket
+
+
+“Directory”: logs/2026/01/
+
+
+Object: app.log
+
+
+How AWS treats them
+Buckets = physical boundary
+
+
+“Directories” = naming convention
+
+
+You can:
+
+
+List by prefix
+
+
+Apply lifecycle rules to prefixes
+
+
+Restrict access to prefixes via IAM
+
+
+Common real-world layout
+s3://company-data/
+├── raw/
+│   ├── sales/
+│   └── logs/
+├── processed/
+│   └── analytics/
+└── backups/
+
+Why this matters
+Permissions:
+
+ "Resource": "arn:aws:s3:::company-data/raw/*"
+
+
+Performance & organization
+
+
+Easier ETL pipelines and automation
+
+
+Quick mental model
+Bucket = root container
+
+
+Directory = prefix (just part of the key)
+
+
+File = object
+
+
